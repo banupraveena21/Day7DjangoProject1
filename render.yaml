@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: idcard-app
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn studentcard.wsgi
+    envVars:
+      - key: DJANGO_SETTINGS_MODULE
+        value: studentcard.settings
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DEBUG
+        value: false
